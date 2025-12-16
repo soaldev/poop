@@ -1,0 +1,378 @@
+<html>
+
+<head>
+    <style>
+        #container {
+            width: 100%;
+            height: 100%;
+            background-color: rgb(28, 28, 28);
+        }
+
+        body {
+            margin: 0;
+            background-color: rgb(28, 28, 28);
+        }
+    </style>
+</head>
+
+<body>
+
+    <script>
+        const container = document.body;
+
+        const sizemult = 1;
+        const offsetmult = 2;
+        const cx = window.innerWidth * sizemult * offsetmult;
+        const cy = window.innerHeight * sizemult * offsetmult;
+
+
+        function spawn(x, y, size) {
+            const img = document.createElement("img");
+            if (size === "big") {
+                img.src = "big.png";
+                img.width = 50 * sizemult;
+                img.height = 50 * sizemult;
+                img.style.transform = "translate(-50%, -50%)";
+
+            } else {
+                img.src = "small.png";
+                img.width = 40 * sizemult;
+                img.height = 40 * sizemult;
+                img.style.transform = "translate(-50%, -50%)";
+
+            }
+
+            img.style.zIndex = "1"
+
+            img.style.position = "absolute";
+
+            img.style.left = (cx + (x * 60 * sizemult)) + "px";
+            img.style.top = (cy + (-y * 60 * sizemult)) + "px";
+
+            container.appendChild(img);
+        }
+
+        function connect(x1, y1, x2, y2) {
+            const line = document.createElement('div');
+            line.className = 'line';
+
+            line.style.zIndex = "0"
+
+            const spacing = 60 * sizemult;
+
+            const xStart = cx + x1 * spacing;
+            const yStart = cy - y1 * spacing;
+            const xEnd = cx + x2 * spacing;
+            const yEnd = cy - y2 * spacing;
+
+            const dx = xEnd - xStart;
+            const dy = yEnd - yStart;
+
+            const length = Math.hypot(dx, dy);
+            const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+
+            line.style.position = 'absolute';
+            line.style.width = length + 'px';
+            line.style.height = `${4 * sizemult}px`;
+            line.style.background = '#ffff';
+
+            line.style.left = xStart + 'px';
+            line.style.top = yStart + 'px';
+            line.style.transform = `translateY(-50%) rotate(${angle}deg)`;
+            line.style.transformOrigin = '0 50%';
+
+
+            container.appendChild(line);
+        }
+
+        spawn(0, 0, 'big');
+
+        //bottom branch
+        spawn(0, -1);
+        connect(0, 0, 0, -1);
+
+        spawn(0, -2);
+        connect(0, -1, 0, -2);
+        spawn(0, -3);
+        connect(0, -2, 0, -3);
+        spawn(0, -4);
+        connect(0, -3, 0, -4);
+        spawn(0, -5, "big");
+        connect(0, -4, 0, -5);
+        spawn(1, -6);
+        connect(0, -5, -1, -6);
+        spawn(-1, -6);
+        connect(0, -5, 1, -6);
+        spawn(1, -7);
+        connect(1, -6, 1, -7);
+        spawn(-1, -7);
+        connect(1, -7, 1, -8);
+        spawn(1, -8);
+        connect(1, -8, 0, -9);
+        spawn(-1, -8);
+        connect(-1, -6, -1, -7);
+        spawn(0, -9, "big");
+        connect(-1, -7, -1, -8);
+        spawn(1, -10);
+        connect(-1, -8, 0, -9);
+        spawn(-1, -10);
+        connect(0, -9, 1, -10);
+        spawn(2, -11);
+        connect(0, -9, 1, -10);
+        spawn(-2, -11);
+        connect(0, -9, -1, -10);
+        spawn(-2, -12);
+        connect(-1, -10, -2, -11);
+        spawn(3, -12);
+        connect(-2, -11, -2, -12);
+        spawn(-2, -13);
+        connect(-2, -12, -2, -13);
+        spawn(4, -13, "big");
+        connect(-2, -13, -3, -14);
+        spawn(3, -14);
+        connect(-3, -14, -4, -15);
+        spawn(2, -14);
+        connect(-4, -15, -5, -16);
+        spawn(1, -14);
+        connect(-5, -16, -6, -16);
+        spawn(0, -13);
+        connect(-5, -16, -6, -17);
+        spawn(0, -12);
+        connect(-6, -16, -7, -17);
+        spawn(0, -11, "big");
+        connect(-6, -17, -7, -17);
+        spawn(0, -15);
+        connect(1, -10, 2, -11);
+        spawn(0, -16);
+        connect(2, -11, 3, -12);
+        spawn(1, -17);
+        connect(3, -12, 4, -13);
+        spawn(-1, -17);
+        connect(4, -13, 3, -14);
+        spawn(-2, -18);
+        connect(3, -14, 2, -14);
+        spawn(-3, -18);
+        connect(2, -14, 1, -14);
+        spawn(-2, -19);
+        connect(1, -14, 0, -13);
+        spawn(-4, -19);
+        connect(1, -14, 0, -15);
+        spawn(-3, -20);
+        connect(0, -13, 0, -12);
+        spawn(-4, -20, "big");
+        connect(0, -12, 0, -11);
+        spawn(2, -18);
+        connect(0, -15, 0, -16);
+        spawn(3, -19);
+        connect(0, -16, 1, -17);
+        spawn(3, -20);
+        connect(0, -16, -1, -17);
+        spawn(3, -21);
+        connect(1, -17, 2, -18);
+        spawn(3, -22, "big");
+        connect(2, -18, 3, -19);
+        spawn(-3, -14);
+        connect(3, -19, 3, -20);
+        spawn(-4, -15);
+        connect(3, -20, 3, -21);
+        spawn(-5, -16);
+        connect(3, -21, 3, -22);
+        spawn(-6, -16);
+        connect(-1, -17, -2, -18);
+        spawn(-6, -17);
+        connect(-2, -18, -2, -19);
+        spawn(-7, -17, "big");
+        connect(-2, -19, -3, -20);
+        connect(-3, -20, -4, -20);
+        connect(-4, -19, -4, -20);
+        connect(-3, -18, -4, -19);
+        connect(-2, -18, -3, -18);
+        spawn(5, -13);
+        connect(4, -13, 5, -13);
+        spawn(6, -14);
+        connect(5, -13, 6, -14);
+        spawn(7, -15);
+        connect(6, -14, 7, -15);
+        spawn(6, -17);
+        spawn(5, -17);
+        connect(6, -17, 5, -17);
+        spawn(4, -16);
+        connect(5, -17, 4, -16);
+        spawn(3, -16, "big");
+        connect(4, -16, 3, -16);
+        spawn(8, -16);
+        connect(7, -15, 8, -16);
+        spawn(9, -17);
+        connect(8, -16, 9, -17);
+        spawn(9, -18);
+        connect(9, -17, 9, -18);
+        spawn(9, -19);
+        connect(9, -18, 9, -19);
+        spawn(9, -20, "big");
+        connect(9, -19, 9, -20);
+        connect(8, -16, 7, -17);
+        spawn(7, -17);
+        connect(7, -17, 6, -17);
+
+        //top branch
+
+        spawn(0,1);
+        spawn(0,2);
+        spawn(0,3);
+        spawn(0,4);
+        spawn(-1,5);
+        spawn(1,5);
+        spawn(0,5);
+        spawn(2,6);
+        spawn(-2,6);
+        spawn(0,6);
+        spawn(-3,7);
+        spawn(-4,8);
+        spawn(-5,9,"big");
+        spawn(-6,9);
+        spawn(-7,9);
+        spawn(-8,10);
+        spawn(-5,10);
+        spawn(-5,11);
+        spawn(-5,12);
+        spawn(-6,13);
+        spawn(-4,13);
+        spawn(-9,11);
+        spawn(-10,12);
+        spawn(-11,12);
+        spawn(-12,12);
+        spawn(-13,11);
+        spawn(-14,10,"big");
+        spawn(-13,13);
+        spawn(-14,14);
+        spawn(-15,15);
+        spawn(-15,16);
+        spawn(-15,17);
+        spawn(-15,18,"big");
+        spawn(-7,14);
+        spawn(-8,15);
+        spawn(-9,16);
+        spawn(-10,16);
+        spawn(-11,16);
+        spawn(-12,16,"big");
+        spawn(-9,17);
+        spawn(-9,18);
+        spawn(-10,19);
+        spawn(-11,20);
+        spawn(-12,21);
+        spawn(-12,22,"big");
+        spawn(-3,14);
+        spawn(-3,15);
+        spawn(-4,16);
+        spawn(-5,17);
+        spawn(-5,18,"big");
+        spawn(0,7);
+        spawn(0,8);
+        spawn(0,9);
+        spawn(-1,10);
+        spawn(-2,11);
+        spawn(-3,11,"big");
+        spawn(0,10);
+        spawn(0,11);
+        spawn(0,12);
+        spawn(0,13);
+        spawn(0,14);
+        spawn(-1,15);
+        spawn(-1,16,"big");
+        spawn(1,15);
+        spawn(2,16);
+        spawn(3,16);
+        spawn(4,16);
+        spawn(5,16);
+        spawn(6,17);
+        spawn(7,17,);
+        spawn(8,18,"big");
+        spawn(3,7);
+        spawn(3,8);
+        spawn(3,9);
+        spawn(3,10);
+        spawn(3,11,"big");
+        spawn(4,12);
+        spawn(5,13);
+        spawn(6,14);
+        spawn(7,15);
+        spawn(7,16);
+        spawn(4,8);
+        spawn(5,9);
+        spawn(6,10);
+        spawn(7,10,"big");
+        spawn(8,11);
+        spawn(9,12);
+        spawn(10,13);
+        spawn(11,14);
+        spawn(11,15);
+        spawn(11,16);
+        spawn(12,17);
+        spawn(13,18,"big");
+
+        connect(0,0,0,1);
+        connect(0,1,0,2);
+        connect(0,2,0,3);
+        connect(0,3,0,4);
+        connect(0,4,-1,5);
+        connect(0,4,1,5);
+        connect(0,4,0,5);
+        connect(-1,5,-2,6);
+        connect(-2,6,-3,7);
+        connect(-3,7,-4,8);
+        connect(-4,8,-5,9);
+        connect(-5,9,-6,9);
+        connect(-6,9,-7,9);
+        connect(-5,9,-5,10);
+        connect(-5,10,-5,11);
+        connect(-5,11,-5,12);
+        connect(-5,12,-6,13);
+        connect(-5,12,-4,13);
+        connect(-4,13,-3,14);
+        connect(-3,14,-3,15);
+        connect(-3,15,-4,16);
+        connect(-4,16,-5,17);
+        connect(-5,17,-5,18);
+        connect(-6,13,-7,14);
+        connect(-7,14,-8,15);
+        connect(-8,15,-9,16);
+        connect(-9,16,-10,16);
+        connect(-10,16,-11,16);
+        connect(-11,16,-12,16);
+        connect(-9,16,-9,17);
+        connect(-9,17,-9,18);
+        connect(-9,18,-10,19);
+        connect(-10,19,-11,20);
+        connect(-11,20,-12,21);
+        connect(-12,21,-12,22);
+        connect(-12,21,-12,22);
+        connect(-7,9,-8,10);
+        connect(-8,10,-9,11);
+        connect(-9,11,-10,12);
+        connect(-10,12,-11,12);
+        connect(-10,12,-11,12);
+
+
+
+
+
+        //left branch
+
+        spawn(-1,0);
+        spawn(-2,0);
+        spawn(-3,0);
+        spawn(-4,0);
+        spawn(-5,0);
+        spawn(-6,0);
+        
+
+
+
+
+
+
+
+    </script>
+</body>
+
+</html>
